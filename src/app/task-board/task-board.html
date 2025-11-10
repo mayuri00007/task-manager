@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>Task Manager</h2>
+
+  <form [formGroup]="taskForm" (ngSubmit)="addTask()">
+    <input formControlName="title" placeholder="Enter new task" />
+    <button type="submit">Add</button>
+  </form>
+
+  <div class="board">
+    <!-- To Do Column -->
+    <div class="column">
+      <h3>To Do</h3>
+      <div *ngFor="let t of tasks.todo">
+        <input [(ngModel)]="t.title" [readonly]="!t.editing" />
+        <button (click)="editTask(t)">{{ t.editing ? 'Save' : 'Edit' }}</button>
+        <button (click)="deleteTask('todo', t)">Delete</button>
+        <button (click)="moveTask('todo', 'inProgress', t)">→ In Progress</button>
+      </div>
+    </div>
+
+    <!-- In Progress Column -->
+    <div class="column">
+      <h3>In Progress</h3>
+      <div *ngFor="let t of tasks.inProgress">
+        <input [(ngModel)]="t.title" [readonly]="!t.editing" />
+        <button (click)="editTask(t)">{{ t.editing ? 'Save' : 'Edit' }}</button>
+        <button (click)="deleteTask('inProgress', t)">Delete</button>
+        <button (click)="moveTask('inProgress', 'done', t)">→ Done</button>
+      </div>
+    </div>
+
+    <!-- Done Column -->
+    <div class="column">
+      <h3>Done</h3>
+      <div *ngFor="let t of tasks.done">
+        <input [(ngModel)]="t.title" [readonly]="!t.editing" />
+        <button (click)="editTask(t)">{{ t.editing ? 'Save' : 'Edit' }}</button>
+        <button (click)="deleteTask('done', t)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
